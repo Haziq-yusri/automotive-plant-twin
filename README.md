@@ -28,7 +28,11 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
   change history with undo.
 - **Live charts**: cycle times, shift trends and output vs target (with fault markers), andon timeline, SPC X̄ chart
   of moulding shot weight with Cpk, and a downtime Pareto; freeze/resume.
-- **MES event stream** with alarm acknowledgement, filters, search and CSV export.
+- **MES event stream**: category and severity filters, search, an event-rate histogram, repeat collapsing,
+  expandable events with inspect/show-in-3D actions, acknowledgement with notes, auto-escalation of unacknowledged
+  errors after 2 plant-minutes, and CSV export.
+- **Station inspector**: Overview (live KPIs, cycle sparkline, availability, cycle vs design), Equipment (specs and a
+  preventive-maintenance tracker), Quality (control plan and PFMEA risks) and History (fault history, MTTR, events).
 
 ## Keyboard
 
