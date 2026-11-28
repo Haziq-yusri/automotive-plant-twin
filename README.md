@@ -19,8 +19,10 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
 - **2D layout**: a live status board, plus a to-scale CAD general arrangement (7 px/m) with column grid, equipment
   footprints, robot reach envelopes, safety fences, AGV routes and chargers, dock, dimensions and title block.
   Layer toggles, zoom (buttons or Ctrl + scroll) and drag-to-pan.
-- **Process plan & SOP**: IATF 16949 style control plan, line-balance (yamazumi) chart and what-if cycle times.
-- **VSM & ROI**: value stream map with current/future state, kaizen opportunities and an editable investment case.
+- **Process plan & SOP**: IATF 16949 style control plan with a customer-takt calculator, line-balance (yamazumi) chart
+  and what-if cycle times; a PFMEA ranked by live RPN; timed standard-work instructions per station; CSV export.
+- **VSM & ROI**: value stream map with current/future state built from the kaizen you select, lean metrics (takt/pitch,
+  EPEI, lead time, PCE, Little's-law WIP, CO₂ per module), a current-vs-future process table and an editable investment case.
 - **PLC setpoints, live charts and MES event stream** with recipe windows, output/andon timelines, alarm
   acknowledgement, filters and CSV export.
 
