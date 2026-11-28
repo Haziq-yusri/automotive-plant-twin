@@ -16,6 +16,9 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
   storage racks, curved bumper fascias on carrier jigs, AGVs, building envelope with LED high-bays, control room,
   walkway, floor station numbers, fire points and an OEM trailer at the shipping dock. Live station labels, floor overlays (andon, takt utilization, WIP), fault beacon, selection outlines,
   double-click zoom, follow-camera, mouse/touch orbit, pan and pinch, and WASD/QE keyboard movement.
+  A View menu toggles labels, building shell, high quality, minimap and auto-orbit (with an FPS readout); a fault banner
+  with "Fly there" / "Clear fault" appears over the scene; a clickable minimap shows the camera footprint; and up to
+  four camera views can be saved and recalled.
 - **Simulation**: pull release at the bottleneck pace, conveyor accumulation, recipe drift affecting cycle time and
   defects, andon faults with blocked/starved propagation, keyframed robot programs and AGV missions with charging.
 - **2D layout**: a live status board, plus a to-scale CAD general arrangement (7 px/m) with column grid, equipment
