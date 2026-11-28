@@ -23,8 +23,12 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
   and what-if cycle times; a PFMEA ranked by live RPN; timed standard-work instructions per station; CSV export.
 - **VSM & ROI**: value stream map with current/future state built from the kaizen you select, lean metrics (takt/pitch,
   EPEI, lead time, PCE, Little's-law WIP, CO₂ per module), a current-vs-future process table and an editable investment case.
-- **PLC setpoints, live charts and MES event stream** with recipe windows, output/andon timelines, alarm
-  acknowledgement, filters and CSV export.
+- **PLC setpoints**: six setpoints (line speed, barrel temperature, clamp force, mould coolant, dryer temperature,
+  QC target) with recipe windows and live effects, recipe presets, live or staged editing with Apply/Discard, and
+  change history with undo.
+- **Live charts**: cycle times, shift trends and output vs target (with fault markers), andon timeline, SPC X̄ chart
+  of moulding shot weight with Cpk, and a downtime Pareto; freeze/resume.
+- **MES event stream** with alarm acknowledgement, filters, search and CSV export.
 
 ## Keyboard
 
