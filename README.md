@@ -41,11 +41,17 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
   markers), andon timeline, SPC X̄ chart of moulding shot weight with Cpk, a downtime Pareto, and a Process chart of
   PV vs setpoint with the recipe window; freeze/resume and CSV export of any chart. The chart card stays in view while
   scrolling the setpoints.
-- **MES event stream**: category and severity filters, search, an event-rate histogram, repeat collapsing,
-  expandable events with inspect/show-in-3D actions, acknowledgement with notes, auto-escalation of unacknowledged
-  errors after 2 plant-minutes, and CSV export.
-- **Station inspector**: Overview (live KPIs, cycle sparkline, availability, cycle vs design), Equipment (specs and a
-  preventive-maintenance tracker), Quality (control plan and PFMEA risks) and History (fault history, MTTR, events).
+- **MES event stream**: fills the inspector column; category, severity (click the counters) and station filters,
+  search with highlighted matches, and an event-rate histogram whose bars filter the list to that 30 s slot. Alarms
+  follow an ISA-18.2-style lifecycle: e-stops, SPC out-of-control points and low AGV batteries show ACTIVE with a live
+  timer, then CLEARED with the duration once the condition returns to normal. Repeat collapsing, expandable events
+  with inspect/show-in-3D/copy, acknowledgement with notes and time, auto-escalation of unacknowledged errors after
+  2 plant-minutes, "show older" paging, full keyboard use (↑ ↓, Enter, A), and CSV export of the filtered view.
+- **Station inspector**: an alarm callout with Ack / View for unacknowledged or active alarms at the station, tab
+  badges (PM due, high-risk failure modes, unacknowledged alarms), arrow-key tabs, and an e-stop cause picker.
+  Overview (live KPIs, cycle sparkline with hover readout, availability, cycle vs design, andon state split over the
+  last 2 min), Equipment (specs and a preventive-maintenance tracker), Quality (control plan and PFMEA risks) and
+  History (fault history, MTTR, events that open in the stream).
 
 ## Keyboard
 
@@ -59,6 +65,8 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
 | F | Trigger or clear a fault at the selected station |
 | P | Presentation mode |
 | C | Save a snapshot of the 3D view |
+| / | Search the event stream |
+| ↑ ↓ · Enter · A | In the event list: move, open details, acknowledge |
 | ? | Show keyboard shortcuts |
 | Esc | Close panels and menus |
 
