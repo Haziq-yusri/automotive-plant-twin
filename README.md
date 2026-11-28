@@ -22,10 +22,13 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
   footprints, robot reach envelopes, safety fences, AGV routes and chargers, dock, dimensions and title block.
   AGV travel trails with distance travelled, a measure tool, SVG export, layer toggles, zoom (buttons or Ctrl + scroll)
   and drag-to-pan.
-- **Process plan & SOP**: IATF 16949 style control plan with a customer-takt calculator, line-balance (yamazumi) chart
-  and what-if cycle times; a PFMEA ranked by live RPN; timed standard-work instructions per station; CSV export.
+- **Process plan & SOP**: IATF 16949 style control plan with document control, live moulding Cpk, an uptime-aware
+  customer-takt calculator, line-balance (yamazumi) chart and what-if cycle times; a PFMEA ranked by live RPN with
+  action tracking (RPN before → after); timed standard-work instructions; a process flow diagram with standard
+  symbols and reject loops; CSV export.
 - **VSM & ROI**: value stream map with current/future state built from the kaizen you select, lean metrics (takt/pitch,
-  EPEI, lead time, PCE, Little's-law WIP, CO₂ per module), a current-vs-future process table and an editable investment case.
+  EPEI, lead time, PCE, Little's-law WIP, CO₂ per module), capacity vs customer demand, a kaizen implementation
+  roadmap, a current-vs-future process table and an editable investment case.
 - **PLC setpoints**: six setpoints (line speed, barrel temperature, clamp force, mould coolant, dryer temperature,
   QC target) with recipe windows and live effects, recipe presets, live or staged editing with Apply/Discard, and
   change history with undo.
