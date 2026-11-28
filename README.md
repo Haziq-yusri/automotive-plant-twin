@@ -34,9 +34,13 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
   roadmap, a current-vs-future process table and an editable investment case.
 - **PLC setpoints**: six setpoints (line speed, barrel temperature, clamp force, mould coolant, dryer temperature,
   QC target) with recipe windows and live effects, recipe presets, live or staged editing with Apply/Discard, and
-  change history with undo.
-- **Live charts**: cycle times, shift trends and output vs target (with fault markers), andon timeline, SPC X̄ chart
-  of moulding shot weight with Cpk, and a downtime Pareto; freeze/resume.
+  change history with undo. Each setpoint shows its measured process value (PV) with a mini trend, off-window chips
+  reset a setpoint to recipe in one click, the active recipe is highlighted, and staged edits show a predicted impact
+  on ideal JPH, moulding cycle, energy and defect risk before Apply.
+- **Live charts**: cycle times (including recipe drift), shift trends and output vs target (with fault and setpoint-change
+  markers), andon timeline, SPC X̄ chart of moulding shot weight with Cpk, a downtime Pareto, and a Process chart of
+  PV vs setpoint with the recipe window; freeze/resume and CSV export of any chart. The chart card stays in view while
+  scrolling the setpoints.
 - **MES event stream**: category and severity filters, search, an event-rate histogram, repeat collapsing,
   expandable events with inspect/show-in-3D actions, acknowledgement with notes, auto-escalation of unacknowledged
   errors after 2 plant-minutes, and CSV export.
