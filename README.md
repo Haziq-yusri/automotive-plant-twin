@@ -1,7 +1,40 @@
 # Automotive Plant Digital Twin
 
-Interactive 3D digital twin of a 7-stage automotive bumper production line (simulated data):
-measured OEE (A × P × Q), pull-based bottleneck flow, andon faults with MTTR, what-if cycle times,
-value stream map and ROI.
+Interactive 3D digital twin of a 7-stage automotive bumper production line, from raw resin import through
+injection moulding, QC, robotic assembly and JIS export. All data is simulated in the browser.
 
-Open `index.html` in a browser, or view it on GitHub Pages. All data is simulated.
+**Live page:** https://haziq-yusri.github.io/automotive-plant-twin/
+
+## Features
+
+- **KPI ribbon**: OEE (Availability × Performance × Quality), measured JPH, FPY, silo cover with auto-reorder,
+  thermal window and line status, each with a sparkline and 15 s trend. Cards link to the matching detail view.
+- **Pipeline stepper**: live andon state, WIP and takt utilization per stage, with flow arrows that turn amber or red
+  when the line is blocked or stopped.
+- **3D digital twin** (Three.js): moulding machine, chiller, robots, QC inspectors, reject pushers, storage racks
+  and AGVs. Live station labels, floor overlays (andon, takt utilization, WIP), fault beacon, selection outlines,
+  double-click zoom, follow-camera, mouse/touch orbit, pan and pinch, and WASD/QE keyboard movement.
+- **Simulation**: pull release at the bottleneck pace, conveyor accumulation, recipe drift affecting cycle time and
+  defects, andon faults with blocked/starved propagation, keyframed robot programs and AGV missions with charging.
+- **2D layout**: live floor plan with carriers, AGVs, WIP and andon state per cell, drawn to scale.
+- **Process plan & SOP**: IATF 16949 style control plan, line-balance (yamazumi) chart and what-if cycle times.
+- **VSM & ROI**: value stream map with current/future state, kaizen opportunities and an editable investment case.
+- **PLC setpoints, live charts and MES event stream** with recipe windows, output/andon timelines, alarm
+  acknowledgement, filters and CSV export.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| W A S D | Move the camera (Shift = faster) |
+| Q / E | Rotate the camera |
+| R | Reset to the full-plant view |
+| ← / → or 1–7 | Select station |
+| Space | Pause / resume the line |
+| F | Trigger or clear a fault at the selected station |
+| P | Presentation mode |
+| C | Save a snapshot of the 3D view |
+
+## Files
+
+`index.html` is a single self-contained page (Three.js r128, Chart.js 4.4.1 and Lucide icons load from public CDNs).
