@@ -60,8 +60,12 @@
     .flow-line { stroke-dasharray: 8 4; animation: flowDash 1s linear infinite; }
     #view-3d:fullscreen { border-radius: 0; background: #f4f7fb; }
     :focus-visible { outline: 2px solid #0284c7; outline-offset: 2px; }
+    .plan-fault { animation: planPulse 1s ease-in-out infinite; }
+    @keyframes planPulse { 50% { opacity: 0.45; } }
+    #plan-svg g[role="button"] { cursor: pointer; }
+    #plan-svg g[role="button"]:hover .svg-st-box { filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.15)); }
     @media (prefers-reduced-motion: reduce) {
-      .flow-line, .animate-ping { animation: none !important; }
+      .flow-line, .animate-ping, .plan-fault { animation: none !important; }
       * { transition: none !important; }
     }
   </style>
@@ -281,12 +285,12 @@
         <div class="flex items-center justify-between mb-2 gap-2 flex-wrap">
           <div>
             <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider">2D CAD Block Schematic &amp; Material Flow</h2>
-            <p class="text-xs text-slate-500">Straight-line plant footprint (140m × 45m bay) · click a station to inspect it</p>
+            <p class="text-xs text-slate-500">Live view: carriers, AGVs, WIP and andon states update in real time. Click a station to inspect it.</p>
           </div>
           <span class="mono text-xs px-2.5 py-1 rounded bg-slate-100 text-sky-700 border border-slate-200">SCALE 1:250 · ISO-LAYOUT</span>
         </div>
-        <div class="w-full flex-1 flex items-center justify-center bg-slate-50 rounded-xl border border-slate-200 p-3">
-          <svg viewBox="0 0 1120 420" class="w-full h-full max-h-[440px]" font-family="Inter, sans-serif">
+        <div class="w-full flex-1 bg-slate-50 rounded-xl border border-slate-200 p-3 overflow-x-auto">
+          <svg id="plan-svg" viewBox="0 0 1120 470" style="width:100%;min-width:860px;height:auto;display:block" font-family="Inter, sans-serif" role="group" aria-label="2D floor plan of the production line with live carriers, AGVs and andon status">
             <defs>
               <pattern id="cadGrid" width="28" height="28" patternUnits="userSpaceOnUse">
                 <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
@@ -297,118 +301,25 @@
               <marker id="arrowReject" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
               </marker>
+              <marker id="dimArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+              </marker>
             </defs>
-            <rect width="1120" height="420" fill="url(#cadGrid)" />
-            <rect x="16" y="16" width="1088" height="388" rx="8" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="10 4" />
-            <text x="28" y="36" fill="#64748b" font-size="11" font-family="JetBrains Mono">BAY A-01: AUTOMOTIVE POLYMER &amp; MODULE PLANT (140m x 45m)</text>
-            <text x="940" y="36" fill="#0284c7" font-size="11" font-family="JetBrains Mono">TAKT TIME: 45s / UNIT</text>
-
-            <rect x="30" y="330" width="1060" height="54" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
-            <line x1="40" y1="357" x2="1080" y2="357" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="8 8" />
-            <text x="560" y="352" text-anchor="middle" fill="#a16207" font-size="11" font-family="JetBrains Mono">AGV &amp; FORKLIFT LOGISTICS AISLE (3.5m CLEARANCE)</text>
-
-            <path d="M 555 110 L 555 62 L 245 62 L 245 110" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrowReject)" />
-            <path d="M 865 110 L 865 62 L 555 62" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="5 4" />
-            <text x="555" y="54" text-anchor="middle" fill="#be123c" font-size="10" font-family="JetBrains Mono">CLOSED-LOOP REGRIND &amp; REWORK RETURN (DEFECTS &lt; 2.5%)</text>
-
-            <g stroke="#0284c7" stroke-width="3" class="flow-line">
-              <line x1="158" y1="195" x2="182" y2="195" marker-end="url(#arrow)" />
-              <line x1="312" y1="195" x2="336" y2="195" marker-end="url(#arrow)" />
-              <line x1="466" y1="195" x2="490" y2="195" marker-end="url(#arrow)" />
-              <line x1="620" y1="195" x2="644" y2="195" marker-end="url(#arrow)" />
-              <line x1="774" y1="195" x2="798" y2="195" marker-end="url(#arrow)" />
-              <line x1="928" y1="195" x2="952" y2="195" marker-end="url(#arrow)" />
-            </g>
-
-            <g id="svg-st-0" onclick="selectStation(0)" class="cursor-pointer hover:opacity-80">
-              <rect class="svg-st-box" x="30" y="110" width="128" height="170" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2" />
-              <text x="94" y="132" text-anchor="middle" fill="#b45309" font-size="11" font-weight="bold">01. IMPORT MATERIAL</text>
-              <rect x="40" y="142" width="32" height="32" rx="16" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
-              <text x="56" y="161" text-anchor="middle" fill="#334155" font-size="8">SILO A</text>
-              <rect x="76" y="142" width="32" height="32" rx="16" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
-              <text x="92" y="161" text-anchor="middle" fill="#334155" font-size="8">SILO B</text>
-              <rect x="112" y="142" width="36" height="48" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
-              <text x="130" y="165" text-anchor="middle" fill="#92400e" font-size="7">STORAGE</text>
-              <text x="130" y="175" text-anchor="middle" fill="#92400e" font-size="7">RACKS</text>
-              <text x="94" y="212" text-anchor="middle" fill="#64748b" font-size="10">3-Tier Raw Storage</text>
-              <text x="94" y="228" text-anchor="middle" fill="#64748b" font-size="10">Octabins &amp; Silos</text>
-              <text x="94" y="262" text-anchor="middle" fill="#0284c7" font-size="10" font-family="JetBrains Mono">Cycle: 18.0s (v=0.89m/s)</text>
-            </g>
-
-            <g id="svg-st-1" onclick="selectStation(1)" class="cursor-pointer hover:opacity-80">
-              <rect class="svg-st-box" x="184" y="110" width="128" height="170" rx="8" fill="#ffffff" stroke="#f97316" stroke-width="2" />
-              <text x="248" y="132" text-anchor="middle" fill="#c2410c" font-size="11" font-weight="bold">02. MATERIAL PROCESS</text>
-              <rect x="196" y="146" width="48" height="42" rx="4" fill="#fff7ed" stroke="#f97316" stroke-width="1.5" />
-              <text x="220" y="169" text-anchor="middle" fill="#9a3412" font-size="8">DRYER</text>
-              <rect x="250" y="146" width="50" height="42" rx="4" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="1.5" />
-              <text x="275" y="169" text-anchor="middle" fill="#075985" font-size="8">4-DOSER</text>
-              <text x="248" y="212" text-anchor="middle" fill="#64748b" font-size="10">Twin-Tower Dryer</text>
-              <text x="248" y="228" text-anchor="middle" fill="#64748b" font-size="10">4-Hopper Gravimetric</text>
-              <text x="248" y="262" text-anchor="middle" fill="#0284c7" font-size="10" font-family="JetBrains Mono">Cycle: 28.0s (v=0.57m/s)</text>
-            </g>
-
-            <g id="svg-st-2" onclick="selectStation(2)" class="cursor-pointer hover:opacity-80">
-              <rect class="svg-st-box" x="338" y="110" width="128" height="170" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="2" />
-              <text x="402" y="132" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="bold">03. INJECTION MOULD</text>
-              <rect x="348" y="146" width="66" height="44" rx="3" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" />
-              <rect x="416" y="156" width="38" height="24" rx="2" fill="#fff7ed" stroke="#f97316" stroke-width="1.5" />
-              <text x="381" y="172" text-anchor="middle" fill="#991b1b" font-size="9">CLAMP &amp; DIE</text>
-              <text x="435" y="171" text-anchor="middle" fill="#9a3412" font-size="8">BARREL</text>
-              <text x="402" y="212" text-anchor="middle" fill="#64748b" font-size="10">3200T IMM + Tie-Bars</text>
-              <text x="402" y="228" text-anchor="middle" fill="#64748b" font-size="10">Screw Barrel + 6-DOF</text>
-              <text x="402" y="262" text-anchor="middle" fill="#0284c7" font-size="10" font-family="JetBrains Mono">Cycle: 42.0s (v=0.38m/s)</text>
-            </g>
-
-            <g id="svg-st-3" onclick="selectStation(3)" class="cursor-pointer hover:opacity-80">
-              <rect class="svg-st-box" x="492" y="110" width="128" height="170" rx="8" fill="#ffffff" stroke="#0ea5e9" stroke-width="2" />
-              <text x="556" y="132" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="bold">04. INSPECTION AREA 1</text>
-              <rect x="508" y="148" width="96" height="40" rx="6" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="1.5" />
-              <circle cx="526" cy="168" r="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5" />
-              <circle cx="586" cy="168" r="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5" />
-              <text x="556" y="172" text-anchor="middle" fill="#334155" font-size="9">2× HUMAN QC</text>
-              <text x="556" y="212" text-anchor="middle" fill="#64748b" font-size="10">Human QC + Pusher Arm</text>
-              <text x="556" y="228" text-anchor="middle" fill="#be123c" font-size="10">Pneumatic Scrap Bin</text>
-              <text x="556" y="262" text-anchor="middle" fill="#0284c7" font-size="10" font-family="JetBrains Mono">Cycle: 24.0s (v=0.67m/s)</text>
-            </g>
-
-            <g id="svg-st-4" onclick="selectStation(4)" class="cursor-pointer hover:opacity-80">
-              <rect class="svg-st-box" x="646" y="110" width="128" height="170" rx="8" fill="#ffffff" stroke="#a855f7" stroke-width="2" />
-              <text x="710" y="132" text-anchor="middle" fill="#7e22ce" font-size="11" font-weight="bold">05. ASSEMBLY CELL</text>
-              <rect x="662" y="148" width="96" height="40" rx="6" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5" />
-              <circle cx="680" cy="168" r="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
-              <line x1="680" y1="168" x2="692" y2="160" stroke="#f59e0b" stroke-width="2" />
-              <circle cx="740" cy="168" r="10" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="1.5" />
-              <line x1="740" y1="168" x2="728" y2="176" stroke="#0ea5e9" stroke-width="2" />
-              <text x="710" y="172" text-anchor="middle" fill="#334155" font-size="9">6-DOF ROBOTS</text>
-              <text x="710" y="212" text-anchor="middle" fill="#64748b" font-size="10">Ultrasonic Weld &amp; Clips</text>
-              <text x="710" y="228" text-anchor="middle" fill="#64748b" font-size="10">Radar/PDC Harness</text>
-              <text x="710" y="262" text-anchor="middle" fill="#0284c7" font-size="10" font-family="JetBrains Mono">Cycle: 39.5s (v=0.41m/s)</text>
-            </g>
-
-            <g id="svg-st-5" onclick="selectStation(5)" class="cursor-pointer hover:opacity-80">
-              <rect class="svg-st-box" x="800" y="110" width="128" height="170" rx="8" fill="#ffffff" stroke="#14b8a6" stroke-width="2" />
-              <text x="864" y="132" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="bold">06. INSPECTION AREA 2</text>
-              <rect x="816" y="148" width="96" height="40" rx="6" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5" />
-              <circle cx="834" cy="168" r="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5" />
-              <circle cx="894" cy="168" r="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5" />
-              <text x="864" y="172" text-anchor="middle" fill="#334155" font-size="9">HUMAN EOL QC</text>
-              <text x="864" y="212" text-anchor="middle" fill="#64748b" font-size="10">Human EOL + Diverter</text>
-              <text x="864" y="228" text-anchor="middle" fill="#be123c" font-size="10">Reject Pusher &amp; Bin</text>
-              <text x="864" y="262" text-anchor="middle" fill="#0284c7" font-size="10" font-family="JetBrains Mono">Cycle: 26.5s (v=0.60m/s)</text>
-            </g>
-
-            <g id="svg-st-6" onclick="selectStation(6)" class="cursor-pointer hover:opacity-80">
-              <rect class="svg-st-box" x="954" y="110" width="128" height="170" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="2" />
-              <text x="1018" y="132" text-anchor="middle" fill="#15803d" font-size="11" font-weight="bold">07. EXPORT PRODUCT</text>
-              <rect x="964" y="146" width="52" height="42" rx="4" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" />
-              <text x="990" y="169" text-anchor="middle" fill="#166534" font-size="8">STORAGE</text>
-              <rect x="1020" y="146" width="52" height="42" rx="4" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5" />
-              <text x="1046" y="169" text-anchor="middle" fill="#854d0e" font-size="8">JIS DOCK</text>
-              <text x="1018" y="212" text-anchor="middle" fill="#64748b" font-size="10">Finished Rack Storage</text>
-              <text x="1018" y="228" text-anchor="middle" fill="#64748b" font-size="10">Stretch-Wrap &amp; ASN</text>
-              <text x="1018" y="262" text-anchor="middle" fill="#0284c7" font-size="10" font-family="JetBrains Mono">Cycle: 20.0s (v=0.80m/s)</text>
-            </g>
+            <g id="plan-static"></g>
+            <g id="plan-stations"></g>
+            <g id="plan-movers"></g>
           </svg>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 mt-2">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#f59e0b"></span>Raw granules</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#f97316"></span>Dried charge</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#ef4444"></span>Moulded</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#38bdf8"></span>QC-1 passed</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#a855f7"></span>Assembled</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#14b8a6"></span>EOL passed</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#22c55e"></span>Export</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#f43f5e"></span>Rejected</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 inline-block" style="background:#eab308;border-radius:2px"></span>AGV</span>
         </div>
       </div>
 
@@ -915,6 +826,7 @@
         document.getElementById('btn-csv').textContent = 'Copy CSV';
         document.getElementById('btn-snapshot').hidden = true;
       }
+      buildPlan();
       initA11y();
       if (prefs.sliders) Object.entries(prefs.sliders).forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.value = v; });
       if (Number.isInteger(prefs.station)) state.selectedStation = Math.max(0, Math.min(6, prefs.station));
@@ -952,6 +864,7 @@
       while (h.length > 2 && h[1].t <= state.plantSec - OEE_WINDOW) h.shift();
       renderKpiOee();
       renderRejectKpi();
+      updatePlanStations();
       if (state.faultedStation !== null) updateAndonInspectorUI();
       updateSrStatus();
     }
@@ -961,6 +874,218 @@
       const f = state.faultedStation;
       const txt = `Line ${state.running ? 'running' : 'paused'}. ` + (f === null ? 'No active faults.' : `Fault at station ${STATIONS[f].code} ${STATIONS[f].shortName}: ${state.faultReason}.`);
       if (txt !== lastSr) { lastSr = txt; document.getElementById('sr-status').textContent = txt; }
+    }
+
+    // =========================================================================
+    // LIVE 2D FLOOR PLAN (SVG built from STATIONS; 9.625 px per metre)
+    // =========================================================================
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    const PLAN = { x0: 30, pitch: 154, w: 128, top: 110, h: 180, beltY: 310 };
+    const PLAN_NAMES = ['IMPORT', 'MATERIAL PROC.', 'MOULDING', 'INSPECTION 1', 'ASSEMBLY CELL', 'INSPECTION 2', 'EXPORT'];
+    const PLAN_TITLE_COLOR = ['#b45309', '#c2410c', '#b91c1c', '#0369a1', '#7e22ce', '#0f766e', '#15803d'];
+    const PLAN_DESC = [
+      ['Silos A/B · 3-tier racks', 'Octabins & masterbatch'],
+      ['Twin-tower dryer', '4-hopper gravimetric'],
+      ['3200T IMM + tie-bars', 'Chiller/MTC · takeout'],
+      ['2× human QC', 'Pusher → scrap bin'],
+      ['2× 6-DOF robots', 'US weld · PDC harness'],
+      ['2× EOL auditors', 'Pusher → scrap bin'],
+      ['Racks · stretch-wrap', 'JIS dock · ASN']
+    ];
+    const AGV_COLORS = ['#eab308', '#38bdf8', '#22c55e'];
+    const planX = x => 94 + (x + 48) * (PLAN.pitch / 16);
+    let planRefs = null;
+
+    function svgEl(tag, attrs, text) {
+      const e = document.createElementNS(SVGNS, tag);
+      Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v));
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+
+    function carrierColor(x) {
+      if (x < -38) return '#f59e0b';
+      if (x < -20) return '#f97316';
+      if (x < -6) return '#ef4444';
+      if (x < 10) return '#38bdf8';
+      if (x < 26) return '#a855f7';
+      if (x < 42) return '#14b8a6';
+      return '#22c55e';
+    }
+
+    function buildPlan() {
+      const st = document.getElementById('plan-static');
+      const sg = document.getElementById('plan-stations');
+      if (!st || !sg) return;
+      const mono = { 'font-family': 'JetBrains Mono, monospace' };
+      planRefs = { st: [], carriers: [], agvs: [], movers: document.getElementById('plan-movers') };
+
+      st.append(
+        svgEl('rect', { width: 1120, height: 470, fill: 'url(#cadGrid)' }),
+        svgEl('rect', { x: 16, y: 16, width: 1088, height: 438, rx: 8, fill: 'none', stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '10 4' }),
+        svgEl('text', { x: 28, y: 36, fill: '#64748b', 'font-size': 11, ...mono }, 'BAY A-01 · AUTOMOTIVE POLYMER & MODULE PLANT · 140 m × 45 m'),
+        svgEl('text', { x: 1092, y: 36, 'text-anchor': 'end', fill: '#0284c7', 'font-size': 11, ...mono }, 'TAKT 45.0 s / UNIT')
+      );
+
+      // Regrind return loop: rejects from QC-1 and QC-2 back to Material Process
+      const cx = i => PLAN.x0 + i * PLAN.pitch + PLAN.w / 2;
+      st.append(
+        svgEl('path', { d: `M ${cx(5)} ${PLAN.top} L ${cx(5)} 72 L ${cx(1)} 72 L ${cx(1)} ${PLAN.top - 2}`, fill: 'none', stroke: '#e11d48', 'stroke-width': 1.8, 'stroke-dasharray': '5 4', 'marker-end': 'url(#arrowReject)' }),
+        svgEl('path', { d: `M ${cx(3)} ${PLAN.top} L ${cx(3)} 72`, fill: 'none', stroke: '#e11d48', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }),
+        svgEl('text', { x: (cx(1) + cx(5)) / 2, y: 64, 'text-anchor': 'middle', fill: '#be123c', 'font-size': 10, ...mono }, 'REGRIND RETURN · QC-1 / QC-2 rejects → 02 Material Process')
+      );
+
+      // Process-flow arrows between cells
+      for (let i = 0; i < STATIONS.length - 1; i++) {
+        const x1 = PLAN.x0 + i * PLAN.pitch + PLAN.w + 3;
+        st.append(svgEl('line', { x1, y1: PLAN.top + 90, x2: x1 + PLAN.pitch - PLAN.w - 8, y2: PLAN.top + 90, stroke: '#0284c7', 'stroke-width': 2.5, class: 'flow-line', 'marker-end': 'url(#arrow)' }));
+      }
+
+      // Main conveyor belt
+      st.append(
+        svgEl('text', { x: 44, y: PLAN.beltY - 15, fill: '#475569', 'font-size': 9, ...mono }, 'MAIN CONVEYOR · flow left to right'),
+        svgEl('rect', { x: 40, y: PLAN.beltY - 9, width: 1040, height: 18, rx: 4, fill: '#334155' }),
+        svgEl('line', { x1: 44, y1: PLAN.beltY, x2: 1076, y2: PLAN.beltY, stroke: '#94a3b8', 'stroke-width': 2, class: 'flow-line' })
+      );
+      planRefs.faultBand = svgEl('rect', { y: PLAN.beltY - 11, width: PLAN.w, height: 22, rx: 4, fill: '#ef4444', opacity: 0.4, visibility: 'hidden', class: 'plan-fault' });
+      st.append(planRefs.faultBand);
+
+      // Scrap bins under the two QC gates
+      [3, 5].forEach(i => {
+        const bx = planX(STATIONS[i].threeX + 2.3);
+        st.append(
+          svgEl('rect', { x: bx - 17, y: 326, width: 34, height: 14, rx: 2, fill: '#fee2e2', stroke: '#e11d48' }),
+          svgEl('text', { x: bx, y: 336, 'text-anchor': 'middle', fill: '#be123c', 'font-size': 7.5, 'font-weight': 700 }, 'SCRAP')
+        );
+      });
+
+      // AGV aisle
+      st.append(
+        svgEl('rect', { x: 30, y: 352, width: 1052, height: 54, rx: 4, fill: '#ffffff', stroke: '#cbd5e1' }),
+        svgEl('line', { x1: 40, y1: 379, x2: 1072, y2: 379, stroke: '#ca8a04', 'stroke-width': 1.5, 'stroke-dasharray': '8 8' }),
+        svgEl('text', { x: 1072, y: 400, 'text-anchor': 'end', fill: '#a16207', 'font-size': 9, ...mono }, 'AGV & FORKLIFT AISLE · 3.5 m CLEARANCE')
+      );
+
+      // Overall dimension and scale bar (16 m station pitch = 154 px)
+      const dimY = 424;
+      st.append(
+        svgEl('line', { x1: 30, y1: dimY - 6, x2: 30, y2: dimY + 6, stroke: '#64748b' }),
+        svgEl('line', { x1: 1082, y1: dimY - 6, x2: 1082, y2: dimY + 6, stroke: '#64748b' }),
+        svgEl('line', { x1: 32, y1: dimY, x2: 1080, y2: dimY, stroke: '#64748b', 'marker-start': 'url(#dimArrow)', 'marker-end': 'url(#dimArrow)' }),
+        svgEl('rect', { x: 516, y: dimY - 8, width: 88, height: 16, fill: '#f8fafc' }),
+        svgEl('text', { x: 560, y: dimY + 4, 'text-anchor': 'middle', fill: '#334155', 'font-size': 10, ...mono }, '140 m bay')
+      );
+      const pxPerM = PLAN.pitch / 16, sx = 40, sy = 440;
+      [0, 1].forEach(k => st.append(svgEl('rect', { x: sx + k * 10 * pxPerM, y: sy, width: 10 * pxPerM, height: 5, fill: k ? '#ffffff' : '#334155', stroke: '#334155', 'stroke-width': 0.8 })));
+      ['0', '10', '20 m'].forEach((t, k) => st.append(svgEl('text', { x: sx + k * 10 * pxPerM, y: sy + 14, 'text-anchor': k === 0 ? 'start' : 'middle', fill: '#64748b', 'font-size': 8.5, ...mono }, t)));
+      st.append(svgEl('text', { x: 1092, y: 450, 'text-anchor': 'end', fill: '#94a3b8', 'font-size': 8.5, ...mono }, 'SCALE 1:250 · ISO LAYOUT'));
+
+      // Station cells
+      STATIONS.forEach((s, i) => {
+        const x0 = PLAN.x0 + i * PLAN.pitch, y0 = PLAN.top;
+        const g = svgEl('g', { id: `svg-st-${i}` });
+        g.addEventListener('click', () => selectStation(i));
+        const title = svgEl('title');
+        const box = svgEl('rect', { class: 'svg-st-box', x: x0, y: y0, width: PLAN.w, height: PLAN.h, rx: 8, fill: '#ffffff', stroke: s.colorHex, 'stroke-width': 2 });
+        const band = svgEl('rect', { x: x0 + 1, y: y0 + 1, width: PLAN.w - 2, height: 24, rx: 7, fill: s.colorHex, opacity: 0.12 });
+        const name = svgEl('text', { x: x0 + 9, y: y0 + 17, fill: PLAN_TITLE_COLOR[i], 'font-size': 9.5, 'font-weight': 700 }, `${s.code} ${PLAN_NAMES[i]}`);
+        const dot = svgEl('circle', { cx: x0 + 118, cy: y0 + 13, r: 5, fill: '#22c55e', stroke: '#ffffff', 'stroke-width': 1.5 });
+        const d1 = svgEl('text', { x: x0 + 9, y: y0 + 41, fill: '#64748b', 'font-size': 9 }, PLAN_DESC[i][0]);
+        const d2 = svgEl('text', { x: x0 + 9, y: y0 + 54, fill: '#64748b', 'font-size': 9 }, PLAN_DESC[i][1]);
+        const wip = svgEl('text', { x: x0 + 9, y: y0 + 74, fill: '#334155', 'font-size': 9.5, 'font-weight': 600, ...mono });
+        const star = svgEl('text', { x: x0 + 119, y: y0 + 74, 'text-anchor': 'end', fill: '#e11d48', 'font-size': 8.5, 'font-weight': 700 });
+        const cycle = svgEl('text', { x: x0 + 9, y: y0 + 108, fill: '#0f172a', 'font-size': 12.5, 'font-weight': 700, ...mono });
+        const speed = svgEl('text', { x: x0 + 9, y: y0 + 121, fill: '#64748b', 'font-size': 8.5, ...mono });
+        const track = svgEl('rect', { x: x0 + 9, y: y0 + 129, width: 110, height: 6, rx: 3, fill: '#e2e8f0' });
+        const utilBar = svgEl('rect', { x: x0 + 9, y: y0 + 129, width: 0, height: 6, rx: 3, fill: s.colorHex });
+        const utilText = svgEl('text', { x: x0 + 9, y: y0 + 147, fill: '#475569', 'font-size': 8.5 });
+        const foot = svgEl('text', { x: x0 + 119, y: y0 + 147, 'text-anchor': 'end', fill: '#94a3b8', 'font-size': 8, ...mono }, s.footprint.split(' (')[0].replace(/ /g, ''));
+        const pill = svgEl('rect', { x: x0 + 9, y: y0 + 155, width: 110, height: 17, rx: 8.5, fill: '#dcfce7' });
+        const pillText = svgEl('text', { x: x0 + 64, y: y0 + 167, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 8.5, 'font-weight': 700, ...mono });
+        g.append(title, box, band, name, dot, d1, d2, wip, star, cycle, speed, track, utilBar, utilText, foot, pill, pillText);
+        sg.append(g);
+        planRefs.st.push({ title, box, dot, wip, star, cycle, speed, utilBar, utilText, pill, pillText });
+      });
+    }
+
+    const PLAN_STATUS = {
+      GREEN: ['RUNNING', '#dcfce7', '#15803d', '#22c55e'],
+      RED: ['E-STOP', '#fee2e2', '#b91c1c', '#ef4444'],
+      AMBER_BLOCKED: ['BLOCKED', '#fef3c7', '#b45309', '#f59e0b'],
+      AMBER_STARVED: ['STARVED', '#fef3c7', '#b45309', '#f59e0b']
+    };
+
+    function updatePlanStations() {
+      if (!planRefs) return;
+      const wip = STATIONS.map(() => 0);
+      products.forEach(p => { if (!p.userData.queued && p.userData.rejectState !== 'PUSHING') wip[zoneOf(p.position.x)]++; });
+      STATIONS.forEach((s, i) => {
+        const r = planRefs.st[i];
+        const andon = state.stationAndon[i] || 'GREEN';
+        const [label, pillBg, pillFg, dotColor] = PLAN_STATUS[andon] || PLAN_STATUS.GREEN;
+        const amber = andon.startsWith('AMBER');
+        const sel = i === state.selectedStation;
+        const eff = effectiveCycle(i) / state.speedMultiplier;
+        const util = (eff / 45) * 100;
+        r.box.setAttribute('stroke', andon === 'RED' ? '#ef4444' : amber ? '#f59e0b' : s.colorHex);
+        r.box.setAttribute('stroke-width', sel ? 4 : 2);
+        r.box.setAttribute('stroke-dasharray', amber ? '6 4' : 'none');
+        r.box.setAttribute('fill', andon === 'RED' ? '#fef2f2' : sel ? '#f0f9ff' : '#ffffff');
+        r.box.classList.toggle('plan-fault', andon === 'RED');
+        r.dot.setAttribute('fill', dotColor);
+        r.wip.textContent = `WIP ${wip[i]}`;
+        r.star.textContent = i === CONSTRAINT_IDX ? '★ BOTTLENECK' : '';
+        r.cycle.textContent = `${eff.toFixed(1)} s`;
+        r.speed.textContent = `cycle · belt ${(16 / eff).toFixed(2)} m/s`;
+        r.utilBar.setAttribute('width', Math.min(110, (util / 100) * 110).toFixed(1));
+        r.utilBar.setAttribute('fill', util > 100 ? '#ef4444' : util > 90 ? '#f97316' : util > 75 ? '#f59e0b' : s.colorHex);
+        r.utilText.textContent = `${util.toFixed(0)}% of takt`;
+        r.pill.setAttribute('fill', pillBg);
+        r.pillText.setAttribute('fill', pillFg);
+        r.pillText.textContent = andon === 'RED' && state.faultReason ? `E-STOP · ${fmtDur(state.faultElapsed)}` : label;
+        r.title.textContent = `${s.code}. ${s.name}\n${label}${andon === 'RED' && state.faultReason ? ': ' + state.faultReason : ''}\nCycle ${eff.toFixed(1)} s (${util.toFixed(0)}% of takt) · WIP ${wip[i]}`;
+      });
+      const fs = state.faultedStation;
+      if (fs === null) planRefs.faultBand.setAttribute('visibility', 'hidden');
+      else {
+        planRefs.faultBand.setAttribute('x', PLAN.x0 + fs * PLAN.pitch);
+        planRefs.faultBand.setAttribute('visibility', 'visible');
+      }
+    }
+
+    function updatePlanMovers() {
+      if (!planRefs) return;
+      const g = planRefs.movers;
+      while (planRefs.carriers.length < products.length) {
+        const c = svgEl('circle', { r: 5.5, stroke: '#ffffff', 'stroke-width': 1.5 });
+        g.append(c);
+        planRefs.carriers.push(c);
+      }
+      products.forEach((p, i) => {
+        const c = planRefs.carriers[i];
+        const ud = p.userData;
+        if (ud.queued) { c.setAttribute('visibility', 'hidden'); return; }
+        const pushing = ud.rejectState === 'PUSHING';
+        c.setAttribute('visibility', 'visible');
+        c.setAttribute('cx', planX(p.position.x).toFixed(1));
+        c.setAttribute('cy', (PLAN.beltY + (pushing ? Math.min(1, p.position.z / 3.85) * 24 : 0)).toFixed(1));
+        c.setAttribute('fill', pushing ? '#f43f5e' : carrierColor(p.position.x));
+      });
+      while (planRefs.agvs.length < agvFleet.length) {
+        const k = planRefs.agvs.length;
+        const ag = svgEl('g');
+        const body = svgEl('rect', { x: -15, y: -6, width: 30, height: 12, rx: 3, fill: AGV_COLORS[k % AGV_COLORS.length], stroke: '#334155', 'stroke-width': 1 });
+        const label = svgEl('text', { x: 0, y: 3, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 7.5, 'font-weight': 700 });
+        ag.append(body, label);
+        g.append(ag);
+        planRefs.agvs.push({ ag, label });
+      }
+      agvFleet.forEach((agv, k) => {
+        const ref = planRefs.agvs[k];
+        const y = agv.root.position.z < 13.5 ? 368 : 391;
+        ref.ag.setAttribute('transform', `translate(${planX(agv.root.position.x).toFixed(1)} ${y})`);
+        ref.label.textContent = agv.charging ? `AGV${k + 1} CHG` : `AGV${k + 1}`;
+      });
     }
 
     function initA11y() {
@@ -1117,6 +1242,7 @@
             </div>
           </button>`;
       }).join('');
+      updatePlanStations();
     }
 
     function renderSOPTable() {
@@ -1172,8 +1298,6 @@
 
       // Highlight in 2D plan and SOP table
       STATIONS.forEach((_, i) => {
-        const box = document.querySelector(`#svg-st-${i} .svg-st-box`);
-        if (box) { box.setAttribute('stroke-width', i === idx ? 4 : 2); box.setAttribute('fill', i === idx ? '#f0f9ff' : '#ffffff'); }
         const row = document.getElementById(`sop-row-${i}`);
         if (row) row.classList.toggle('bg-sky-50', i === idx);
       });
@@ -3861,6 +3985,7 @@
       }
 
       // Simulation keeps running; skip GPU work while the 3D view isn't visible
+      if (state.activeView === '2d' && !document.hidden) updatePlanMovers();
       if (state.activeView !== '3d' || document.hidden) return;
       applyCamera(camState.isDragging ? 0.4 : 0.08);
       if (selected3DAsset) renderRaycastTooltip();
