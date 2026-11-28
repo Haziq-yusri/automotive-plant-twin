@@ -11,12 +11,14 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
   thermal window and line status, each with a sparkline and 15 s trend. Cards link to the matching detail view.
 - **Pipeline stepper**: live andon state, WIP and takt utilization per stage, with flow arrows that turn amber or red
   when the line is blocked or stopped.
-- **3D digital twin** (Three.js): moulding machine, chiller, robots, QC inspectors, reject pushers, storage racks
-  and AGVs. Live station labels, floor overlays (andon, takt utilization, WIP), fault beacon, selection outlines,
+- **3D digital twin** (Three.js): moulding machine, chiller, 10 t bridge crane, robots, QC inspectors, reject pushers,
+  storage racks, curved bumper fascias, AGVs, building envelope and an OEM trailer at the shipping dock. Live station labels, floor overlays (andon, takt utilization, WIP), fault beacon, selection outlines,
   double-click zoom, follow-camera, mouse/touch orbit, pan and pinch, and WASD/QE keyboard movement.
 - **Simulation**: pull release at the bottleneck pace, conveyor accumulation, recipe drift affecting cycle time and
   defects, andon faults with blocked/starved propagation, keyframed robot programs and AGV missions with charging.
-- **2D layout**: live floor plan with carriers, AGVs, WIP and andon state per cell, drawn to scale.
+- **2D layout**: a live status board, plus a to-scale CAD general arrangement (7 px/m) with column grid, equipment
+  footprints, robot reach envelopes, safety fences, AGV routes and chargers, dock, dimensions and title block.
+  Layer toggles, zoom (buttons or Ctrl + scroll) and drag-to-pan.
 - **Process plan & SOP**: IATF 16949 style control plan, line-balance (yamazumi) chart and what-if cycle times.
 - **VSM & ROI**: value stream map with current/future state, kaizen opportunities and an editable investment case.
 - **PLC setpoints, live charts and MES event stream** with recipe windows, output/andon timelines, alarm
