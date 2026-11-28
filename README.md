@@ -34,6 +34,8 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
 | F | Trigger or clear a fault at the selected station |
 | P | Presentation mode |
 | C | Save a snapshot of the 3D view |
+| ? | Show keyboard shortcuts |
+| Esc | Close panels and menus |
 
 ## Files
 
