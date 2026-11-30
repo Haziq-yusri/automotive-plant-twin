@@ -5,6 +5,22 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
 
 **Live page:** https://haziq-yusri.github.io/automotive-plant-twin/
 
+## Navigation by process flow
+
+The dashboard follows the material and information flow from plan to customer and back to improvement. The header
+shows the stages with a live status dot on each (and the number of open complaints on Customer); a stage bar above the
+content names the stage, offers its sections and steps to the previous or next stage.
+
+| Stage | What it holds |
+| --- | --- |
+| Plant | Live 3D twin and 2D layout, with the station inspector and MES event stream alongside |
+| 1 Plan | Line of balance against the delivery plan, run-rate forecast and line balancing |
+| 2 Source | Inventory turnover, resin silos, reorder point and EOQ |
+| 3 Make | Process plan, SOP, PFMEA, work instructions, PLC setpoints and the live line charts |
+| 4 Maintain | MTBF / MTTR, availability target, downtime Pareto and Monte Carlo risk |
+| 5 Customer | Deliveries, customer feedback and complaints tracked through 8D |
+| 6 Improve | Value stream and kaizen, engineering economy and break-even |
+
 ## Features
 
 - **KPI ribbon**: OEE (Availability × Performance × Quality), measured JPH, FPY, silo cover with auto-reorder,
@@ -32,7 +48,15 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
 - **VSM & ROI**: value stream map with current/future state built from the kaizen you select, lean metrics (takt/pitch,
   EPEI, lead time, PCE, Little's-law WIP, CO₂ per module), capacity vs customer demand, a kaizen implementation
   roadmap, a current-vs-future process table and an editable investment case.
-- **Engineering view** with five sections fed live by the simulation:
+- **Customer feedback & complaints** (stage 5): customer PPM against a 75 PPM target, open and overdue complaints,
+  on-time delivery, an OEM supplier scorecard (quality, delivery, responsiveness) with a grade, average 8D closure time
+  and cost of complaints; a 12-week chart of complaints and on-time delivery, a Pareto by problem, and a complaint log
+  where each complaint moves through D1–D8 (containment due in 24 h, closure in 30 days, overdue rows flagged) with the
+  containment, root cause and corrective action per problem. Log a complaint or feedback, simulate one, or export the
+  log as CSV. The twin raises complaints on its own: a late JIS delivery when shipments fall 10 units behind plan during
+  a stop, and quality escapes when the moulding recipe drifts or FPY drops. Complaints also appear in the MES stream and
+  in the inspector's Quality tab for the station they trace back to.
+- **Engineering analyses** (now placed in their process stages: Plan, Source, Maintain and Improve), fed live by the simulation:
   - **Line of balance (LOB)**: the seven station exits are control points. An objective chart (planned vs shipped
     deliveries) is projected onto a progress chart of completions at each control point, with the line-of-balance step,
     shortfalls, where the gap opens, a run-rate forecast to the end of the shift, a chart window (10 min, 30 min or the
