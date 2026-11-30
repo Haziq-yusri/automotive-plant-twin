@@ -22,7 +22,7 @@ content names the stage, offers its sections and steps to the previous or next s
 | 3 Make | Process plan, SOP, PFMEA, work instructions, PLC setpoints and the live line charts |
 | 4 Maintain | MTBF / MTTR, availability target, downtime Pareto and Monte Carlo risk |
 | 5 Customer | Deliveries, customer feedback and complaints tracked through 8D |
-| 6 Improve | Value stream and kaizen, engineering economy and break-even |
+| 6 Improve | Profit and loss (P&L), value stream and kaizen, engineering economy and break-even |
 
 ## Features
 
@@ -50,7 +50,8 @@ content names the stage, offers its sections and steps to the previous or next s
   symbols and reject loops; CSV export.
 - **VSM & ROI**: value stream map with current/future state built from the kaizen you select, lean metrics (takt/pitch,
   EPEI, lead time, PCE, Little's-law WIP, CO₂ per module), capacity vs customer demand, a kaizen implementation
-  roadmap, a current-vs-future process table and an editable investment case.
+  roadmap, a current-vs-future process table and an editable investment case. Operating profit per shift and the
+  investment's cash flow (operating profit plus depreciation) come from the same cost model as the P&L.
 - **Customer feedback & complaints** (stage 5): customer PPM against a 75 PPM target, open and overdue complaints,
   on-time delivery, an OEM supplier scorecard (quality, delivery, responsiveness) with a grade, average 8D closure time
   and cost of complaints; a 12-week chart of complaints and on-time delivery, a Pareto by problem, and a complaint log
@@ -82,8 +83,17 @@ content names the stage, offers its sections and steps to the previous or next s
     formulas with the numbers filled in plus a capital-recovery check of AW, a project comparison and a cash-flow table
     with book value. Benefits are linked to the twin (downtime saved × ideal JPH × margin, or IMM energy saved) until you
     overwrite them; Reset restores a project's defaults.
+  - **Profit and loss (P&L)**: an operations P&L for this shift (actual against plan) or the year (run-rate forecast
+    against budget): revenue, material, direct labour, energy, logistics, contribution margin, scrap, customer
+    complaints, automation and maintenance, depreciation, plant overhead, SG&A and operating profit (EBIT), with
+    variance and % of revenue. A profit bridge starts from an ideal shift (bottleneck pace, standard costs) and takes
+    away downtime, speed loss, scrap, energy and complaints, always ending at the actual operating profit. A chart
+    follows operating profit through the shift against plan with a shift-end forecast, and a bar shows where each
+    module's $49 goes at budget. One cost model (bought-in parts, logistics, plant overhead, SG&A and the complaints
+    budget can be changed) now feeds VSM & ROI, break-even, engineering economy, inventory and the P&L, so their
+    figures agree. Fixed costs are charged per operating hour, so a shift and the year use the same basis.
   - **Break-even (BEP)**: cost-volume-profit analysis with price (shared with VSM & ROI), variable cost and fixed cost
-    linked to the live unit cost (or typed over), break-even volume per year and per shift, break-even revenue,
+    linked to the shared cost model (or typed over), break-even volume per year and per shift, break-even revenue,
     contribution margin, margin of safety, operating leverage, the month the line breaks even, a target-profit volume,
     a break-even chart (revenue, fixed, variable and total cost lines, profit and loss wedges, customer demand, capacity
     and the live run rate) with the working
@@ -93,8 +103,8 @@ content names the stage, offers its sections and steps to the previous or next s
     year, days of cover, days on hand, holding cost and the session average; a value mix chart; the resin silo
     sawtooth (history plus a projected cycle to the reorder point and refill); and resin EOQ against the silo limit,
     with the reorder point, safety stock, trucks per year and what a third silo would save.
-  - Settings in all five sections are remembered in the browser, and **Export CSV** saves the LOB, reliability,
-    economy, break-even and inventory tables in one file (copied to the clipboard inside the claude.ai artifact).
+  - Settings in all six sections are remembered in the browser, and **Export CSV** saves the LOB, reliability,
+    economy, break-even, inventory and P&L tables in one file (copied to the clipboard inside the claude.ai artifact).
 - **PLC setpoints**: six setpoints (line speed, barrel temperature, clamp force, mould coolant, dryer temperature,
   QC target) with recipe windows and live effects, recipe presets, live or staged editing with Apply/Discard, and
   change history with undo. Each setpoint shows its measured process value (PV) with a mini trend, off-window chips
