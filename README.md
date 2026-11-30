@@ -147,3 +147,18 @@ content names the stage, offers its sections and steps to the previous or next s
 ## Files
 
 `index.html` is a single self-contained page (Three.js r128, Chart.js 4.4.1 and Lucide icons load from public CDNs).
+
+## Licence
+
+Copyright (c) 2026 Haziq-yusri. The dashboard's own code and content are licensed under the
+[PolyForm Noncommercial License 1.0.0](LICENSE.md). You may use, change and share it for any noncommercial purpose,
+for example personal study, research, hobby projects, or use by a school, charity, public research body or government
+institution. Commercial use is not covered and needs a separate licence from the author (ask through GitHub). Anyone
+you give a copy to must also get the licence terms (or their link) and this line:
+
+Required Notice: Copyright (c) 2026 Haziq-yusri (https://github.com/Haziq-yusri)
+
+This is a source-available licence, not an OSI-approved open-source licence. Third-party parts keep their own
+licences: Three.js r128 (MIT), Chart.js 4.4.1 (MIT) and Lucide 0.460 (ISC) load from public CDNs, Tailwind CSS
+v3.4.17 (MIT) is compiled into the page, and the Inter and JetBrains Mono fonts (SIL Open Font License 1.1) load from
+Google Fonts.
