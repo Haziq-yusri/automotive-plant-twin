@@ -55,7 +55,10 @@ content names the stage, offers its sections and steps to the previous or next s
   containment, root cause and corrective action per problem. Log a complaint or feedback, simulate one, or export the
   log as CSV. The twin raises complaints on its own: a late JIS delivery when shipments fall 10 units behind plan during
   a stop, and quality escapes when the moulding recipe drifts or FPY drops. Complaints also appear in the MES stream and
-  in the inspector's Quality tab for the station they trace back to.
+  in the inspector's Quality tab for the station they trace back to. On the claude.ai version of the page the complaint
+  log, feedback and 8D progress are shared and kept between visits (who logged or last updated each complaint is shown,
+  teammates' new complaints appear in the MES stream, and view-only visitors can read but not change them); on this
+  GitHub Pages copy they stay in the browser session. Complaints raised by the twin or simulated stay on your screen.
 - **Engineering analyses** (now placed in their process stages: Plan, Source, Maintain and Improve), fed live by the simulation:
   - **Line of balance (LOB)**: the seven station exits are control points. An objective chart (planned vs shipped
     deliveries) is projected onto a progress chart of completions at each control point, with the line-of-balance step,
