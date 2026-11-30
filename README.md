@@ -35,16 +35,25 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
 - **Engineering view** (new tab) with three sections fed live by the simulation:
   - **Line of balance (LOB)**: the seven station exits are control points. An objective chart (planned vs shipped
     deliveries) is projected onto a progress chart of completions at each control point, with the line-of-balance step,
-    shortfalls, where the gap opens, and a control-point table (lead time to ship, LOB quantity, actual, variance).
-    A line-balancing card adds balance efficiency, balance delay, smoothness index and the minimum number of stations.
+    shortfalls, where the gap opens, a run-rate forecast to the end of the shift, a chart window (10 min, 30 min or the
+    whole plan), and a control-point table (lead time to ship, LOB quantity, actual, variance, trend sparkline; rows
+    open the station in the inspector). A line-balancing card adds balance efficiency, balance delay, smoothness index
+    and the minimum number of stations.
   - **MTBF / MTTR**: a 90-day maintenance history plus this session's faults give MTBF, MTTR, failure rate λ,
     inherent availability and R(8 h) per station and for the whole line as a series system, with MTBF/MTTR and R(t)
-    charts and a what-if (MTBF +x %, MTTR −y %) that turns saved downtime into dollars per year.
+    charts and a what-if (MTBF +x %, MTTR −y %) that turns saved downtime into dollars per year. An availability-target
+    calculator gives the MTBF or MTTR needed to reach it, a Pareto shows which stations cause the downtime, and a
+    Monte Carlo of 2,000 simulated years (Poisson failures, lognormal repairs) shows the P50/P90 downtime and the
+    margin at risk in a bad year, today and with the what-if.
   - **Engineering economy**: appraise improvement projects (predictive maintenance, spares kit, servo IMM retrofit or
     the reliability what-if) with PW, AW, FW, IRR, MIRR, simple and discounted payback, B/C ratio and break-even
     benefit. Before or after tax (straight line or MACRS 5/7-year), benefit growth, a cash-flow diagram, a ±20 %
-    sensitivity tornado, the factor formulas with the numbers filled in, a project comparison and a cash-flow table.
-    Benefits are linked to the twin (downtime saved × ideal JPH × margin, or IMM energy saved) until you overwrite them.
+    sensitivity tornado, a present-worth profile (PW against the interest rate, marking MARR and IRR), the factor
+    formulas with the numbers filled in plus a capital-recovery check of AW, a project comparison and a cash-flow table
+    with book value. Benefits are linked to the twin (downtime saved × ideal JPH × margin, or IMM energy saved) until you
+    overwrite them; Reset restores a project's defaults.
+  - Settings in all three sections are remembered in the browser, and **Export CSV** saves the LOB, reliability,
+    project comparison and cash-flow tables in one file (copied to the clipboard inside the claude.ai artifact).
 - **PLC setpoints**: six setpoints (line speed, barrel temperature, clamp force, mould coolant, dryer temperature,
   QC target) with recipe windows and live effects, recipe presets, live or staged editing with Apply/Discard, and
   change history with undo. Each setpoint shows its measured process value (PV) with a mini trend, off-window chips
