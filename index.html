@@ -961,7 +961,7 @@
           <div id="bep-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
           <div class="grid grid-cols-1 xl:grid-cols-5 gap-3">
             <div class="xl:col-span-3 bg-white rounded-xl border border-slate-200 p-3">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Break-even chart · revenue, cost and profit against volume</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Break-even chart · revenue, fixed, variable and total cost against volume</div>
               <div class="relative h-64 w-full"><canvas id="bepChart"></canvas></div>
             </div>
             <div class="xl:col-span-2 bg-white rounded-xl border border-slate-200 p-3 text-[11px]">
@@ -3807,7 +3807,9 @@
       const ds = [
         { label: 'Revenue', data: [{ x: 0, y: 0 }, { x: xMax, y: m.p * xMax }], borderColor: '#0284c7', backgroundColor: '#0284c7', borderWidth: 2.2, pointRadius: 0, fill: { target: 1, above: 'rgba(16,185,129,0.14)', below: 'rgba(244,63,94,0.14)' } },
         { label: 'Total cost', data: [{ x: 0, y: m.F }, { x: xMax, y: m.F + m.v * xMax }], borderColor: '#e11d48', backgroundColor: '#e11d48', borderWidth: 2.2, pointRadius: 0, fill: false },
-        { label: 'Fixed cost', data: [{ x: 0, y: m.F }, { x: xMax, y: m.F }], borderColor: '#64748b', backgroundColor: '#64748b', borderWidth: 1.5, borderDash: [6, 4], pointRadius: 0, fill: false }
+        { label: 'Fixed cost', data: [{ x: 0, y: m.F }, { x: xMax, y: m.F }], borderColor: '#64748b', backgroundColor: '#64748b', borderWidth: 1.5, borderDash: [6, 4], pointRadius: 0, fill: false },
+        // Variable cost rises from zero at v per module; total cost is this line lifted by F
+        { label: 'Variable cost', data: [{ x: 0, y: 0 }, { x: xMax, y: m.v * xMax }], borderColor: '#d97706', backgroundColor: '#d97706', borderWidth: 1.8, borderDash: [3, 3], pointRadius: 0, fill: false }
       ];
       if (m.q0 !== null) ds.push({ label: 'Break-even', data: [{ x: m.q0, y: m.q0 * m.p }], showLine: false, pointRadius: 6, pointHoverRadius: 7, pointStyle: 'rectRot', backgroundColor: '#f59e0b', borderColor: '#b45309', fill: false });
       if (bep.target > 0 && m.q !== null) ds.push({ label: 'Target profit', data: [{ x: m.q, y: m.q * m.p }], showLine: false, pointRadius: 5, backgroundColor: '#7c3aed', borderColor: '#7c3aed', fill: false });
@@ -3841,6 +3843,8 @@
         lines.push(`Q* = F ÷ (p − v) = ${int$(m.F)} ÷ ${m.cm.toFixed(2)} = ${int$(m.q0)} modules / yr`);
         lines.push(`   = ${(m.q0 / vol.shiftsYear).toFixed(1)} per shift over ${vol.shiftsYear} shifts, ${(m.q0 / vol.hy).toFixed(1)} per operating hour`);
         lines.push(`Revenue at Q* = F ÷ CM ratio = ${int$(m.F)} ÷ ${m.cmr.toFixed(4)} = ${usd(m.q0 * m.p)}`);
+        lines.push(`Costs at Q*: variable v × Q* = ${m.v.toFixed(2)} × ${int$(m.q0)} = ${usd(m.v * m.q0)}; total F + vQ* = ${usd(m.F + m.v * m.q0)} = revenue`);
+        lines.push(`Costs at demand: variable ${usd(m.v * vol.demand)} + fixed ${usd(m.F)} = total ${usd(m.F + m.v * vol.demand)} against revenue ${usd(m.p * vol.demand)}`);
         lines.push(`Margin of safety = (${int$(vol.demand)} − ${int$(m.q0)}) ÷ ${int$(vol.demand)} = ${pctTxt(m.mos, 1)}`);
         lines.push(`Profit at demand = ${int$(vol.demand)} × ${m.cm.toFixed(2)} − ${int$(m.F)} = ${usd(m.profit)}`);
         if (m.dol !== null) lines.push(`DOL = (Q × CM) ÷ profit = ${int$(vol.demand * m.cm)} ÷ ${int$(m.profit)} = ${m.dol.toFixed(2)}`);

@@ -85,7 +85,8 @@ content names the stage, offers its sections and steps to the previous or next s
   - **Break-even (BEP)**: cost-volume-profit analysis with price (shared with VSM & ROI), variable cost and fixed cost
     linked to the live unit cost (or typed over), break-even volume per year and per shift, break-even revenue,
     contribution margin, margin of safety, operating leverage, the month the line breaks even, a target-profit volume,
-    a break-even chart (profit and loss wedges, customer demand, capacity and the live run rate) with the working
+    a break-even chart (revenue, fixed, variable and total cost lines, profit and loss wedges, customer demand, capacity
+    and the live run rate) with the working
     shown step by step, and a ±10 % sensitivity table.
   - **Inventory turnover**: raw material (resin silos live, warehouse stock), WIP (carriers on the line live, queues
     between processes) and finished goods (JIS racks at the dock live, safety stock) valued at cost, with turns per
