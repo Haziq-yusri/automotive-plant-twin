@@ -7,6 +7,9 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
 
 ## Navigation by process flow
 
+New to the dashboard? Click **Guide** in the header (or press **H**) for a built-in how-to: the screen layout, what each
+stage is for, common tasks with buttons that take you there, shortcuts, and what is shared.
+
 The dashboard follows the material and information flow from plan to customer and back to improvement. The header
 shows the stages with a live status dot on each (and the number of open complaints on Customer); a stage bar above the
 content names the stage, offers its sections and steps to the previous or next stage.
@@ -126,6 +129,7 @@ content names the stage, offers its sections and steps to the previous or next s
 | C | Save a snapshot of the 3D view |
 | / | Search the event stream |
 | ↑ ↓ · Enter · A | In the event list: move, open details, acknowledge |
+| H | Open the how-to guide |
 | ? | Show keyboard shortcuts |
 | Esc | Close panels and menus |
 
