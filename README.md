@@ -32,7 +32,7 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
 - **VSM & ROI**: value stream map with current/future state built from the kaizen you select, lean metrics (takt/pitch,
   EPEI, lead time, PCE, Little's-law WIP, CO₂ per module), capacity vs customer demand, a kaizen implementation
   roadmap, a current-vs-future process table and an editable investment case.
-- **Engineering view** (new tab) with three sections fed live by the simulation:
+- **Engineering view** with five sections fed live by the simulation:
   - **Line of balance (LOB)**: the seven station exits are control points. An objective chart (planned vs shipped
     deliveries) is projected onto a progress chart of completions at each control point, with the line-of-balance step,
     shortfalls, where the gap opens, a run-rate forecast to the end of the shift, a chart window (10 min, 30 min or the
@@ -52,8 +52,18 @@ injection moulding, QC, robotic assembly and JIS export. All data is simulated i
     formulas with the numbers filled in plus a capital-recovery check of AW, a project comparison and a cash-flow table
     with book value. Benefits are linked to the twin (downtime saved × ideal JPH × margin, or IMM energy saved) until you
     overwrite them; Reset restores a project's defaults.
-  - Settings in all three sections are remembered in the browser, and **Export CSV** saves the LOB, reliability,
-    project comparison and cash-flow tables in one file (copied to the clipboard inside the claude.ai artifact).
+  - **Break-even (BEP)**: cost-volume-profit analysis with price (shared with VSM & ROI), variable cost and fixed cost
+    linked to the live unit cost (or typed over), break-even volume per year and per shift, break-even revenue,
+    contribution margin, margin of safety, operating leverage, the month the line breaks even, a target-profit volume,
+    a break-even chart (profit and loss wedges, customer demand, capacity and the live run rate) with the working
+    shown step by step, and a ±10 % sensitivity table.
+  - **Inventory turnover**: raw material (resin silos live, warehouse stock), WIP (carriers on the line live, queues
+    between processes) and finished goods (JIS racks at the dock live, safety stock) valued at cost, with turns per
+    year, days of cover, days on hand, holding cost and the session average; a value mix chart; the resin silo
+    sawtooth (history plus a projected cycle to the reorder point and refill); and resin EOQ against the silo limit,
+    with the reorder point, safety stock, trucks per year and what a third silo would save.
+  - Settings in all five sections are remembered in the browser, and **Export CSV** saves the LOB, reliability,
+    economy, break-even and inventory tables in one file (copied to the clipboard inside the claude.ai artifact).
 - **PLC setpoints**: six setpoints (line speed, barrel temperature, clamp force, mould coolant, dryer temperature,
   QC target) with recipe windows and live effects, recipe presets, live or staged editing with Apply/Discard, and
   change history with undo. Each setpoint shows its measured process value (PV) with a mini trend, off-window chips
